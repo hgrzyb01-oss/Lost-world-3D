@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -2538,15 +2537,15 @@ const Game = {
         updateCdUI('cd-magic', p.magicCd);
         updateCdUI('cd-special', p.specialCd);
 
-        // Movement Input relative to Camera Yaw
+        // Movement Input relative to Camera Yaw (POPRAWIONA ORIENTACJA WZGLĘDEM KAMERY)
         const mv = Input.getMoveVector();
         const baseSpeed = (p.dodgeTimer > 0 ? 18.5 : 8.6) + (RPG.stats.agi * 0.25);
 
         if (mv.mag > 0.05) {
             const sin = Math.sin(Input.camYaw);
             const cos = Math.cos(Input.camYaw);
-            const worldX = mv.x * cos + mv.y * sin;
-            const worldZ = -mv.x * sin + mv.y * cos;
+            const worldX = -mv.x * cos - mv.y * sin;
+            const worldZ = mv.x * sin - mv.y * cos;
 
             const targetAngle = Math.atan2(worldX, worldZ);
             // Smooth rotation
@@ -2880,4 +2879,3 @@ window.onload = function () {
 </script>
 </body>
 </html>
-```
